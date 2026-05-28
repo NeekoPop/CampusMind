@@ -1,3 +1,9 @@
+const API_URL = "http://127.0.0.1:10000";
+
+
+// =========================
+// SHOW SECTION
+// =========================
 function showSection(sectionId) {
 
   const sections =
@@ -12,6 +18,10 @@ function showSection(sectionId) {
     .classList.remove("hidden");
 }
 
+
+// =========================
+// GENERATE SUMMARY
+// =========================
 async function sendPrompt() {
 
   const prompt =
@@ -25,30 +35,47 @@ async function sendPrompt() {
 
   loading.style.display = "block";
 
-  result.innerText = "";
+  result.innerHTML = "";
 
-  const response = await fetch(
-    "http://127.0.0.1:5000/generate",
-    {
-      method: "POST",
+  try {
 
-      headers: {
-        "Content-Type": "application/json"
-      },
+    const response = await fetch(
+      `${API_URL}/generate`,
+      {
+        method: "POST",
 
-      body: JSON.stringify({
-        prompt: prompt
-      })
-    }
-  );
+        headers: {
+          "Content-Type": "application/json"
+        },
 
-  const data = await response.json();
+        body: JSON.stringify({
+          prompt: prompt
+        })
+      }
+    );
 
-  loading.style.display = "none";
+    const data = await response.json();
 
-  result.innerHTML = marked.parse(data.result);
+    loading.style.display = "none";
+
+    result.innerHTML =
+      marked.parse(data.result);
+
+  } catch (error) {
+
+    loading.style.display = "none";
+
+    result.innerHTML =
+      "Error connecting to backend.";
+
+    console.error(error);
+  }
 }
 
+
+// =========================
+// COPY RESULT
+// =========================
 function copyResult() {
 
   const result =
@@ -60,6 +87,46 @@ function copyResult() {
   alert("Result copied!");
 }
 
+
+// =========================
+// DOWNLOAD TXT
+// =========================
+function downloadTXT() {
+
+  const result =
+    document.getElementById("result")
+    .innerText;
+
+  if (!result) {
+
+    alert("No result to download!");
+
+    return;
+  }
+
+  const blob = new Blob(
+    [result],
+    {
+      type: "text/plain"
+    }
+  );
+
+  const link =
+    document.createElement("a");
+
+  link.href =
+    URL.createObjectURL(blob);
+
+  link.download =
+    "CampusMind_Result.txt";
+
+  link.click();
+}
+
+
+// =========================
+// UPLOAD PDF SUMMARIZER
+// =========================
 async function uploadPDF() {
 
   const fileInput =
@@ -69,7 +136,9 @@ async function uploadPDF() {
     fileInput.files[0];
 
   if (!file) {
+
     alert("Please upload a PDF first!");
+
     return;
   }
 
@@ -87,22 +156,38 @@ async function uploadPDF() {
 
   result.innerHTML = "";
 
-  const response = await fetch(
-    "http://127.0.0.1:5000/upload-pdf",
-    {
-      method: "POST",
-      body: formData
-    }
-  );
+  try {
 
-  const data = await response.json();
+    const response = await fetch(
+      `${API_URL}/upload-pdf`,
+      {
+        method: "POST",
+        body: formData
+      }
+    );
 
-  loading.style.display = "none";
+    const data = await response.json();
 
-  result.innerHTML =
-    marked.parse(data.result);
+    loading.style.display = "none";
+
+    result.innerHTML =
+      marked.parse(data.result);
+
+  } catch (error) {
+
+    loading.style.display = "none";
+
+    result.innerHTML =
+      "Error uploading PDF.";
+
+    console.error(error);
+  }
 }
 
+
+// =========================
+// SHOW PDF FILE NAME
+// =========================
 document
   .getElementById("pdfFile")
   .addEventListener("change", function () {
@@ -116,6 +201,10 @@ document
       .innerText = fileName;
 });
 
+
+// =========================
+// GENERATE QUIZ
+// =========================
 async function generateQuiz() {
 
   const prompt =
@@ -131,29 +220,45 @@ async function generateQuiz() {
 
   result.innerHTML = "";
 
-  const response = await fetch(
-    "http://127.0.0.1:5000/generate-quiz",
-    {
-      method: "POST",
+  try {
 
-      headers: {
-        "Content-Type": "application/json"
-      },
+    const response = await fetch(
+      `${API_URL}/generate-quiz`,
+      {
+        method: "POST",
 
-      body: JSON.stringify({
-        prompt: prompt
-      })
-    }
-  );
+        headers: {
+          "Content-Type": "application/json"
+        },
 
-  const data = await response.json();
+        body: JSON.stringify({
+          prompt: prompt
+        })
+      }
+    );
 
-  loading.style.display = "none";
+    const data = await response.json();
 
-  result.innerHTML =
-    marked.parse(data.result);
+    loading.style.display = "none";
+
+    result.innerHTML =
+      marked.parse(data.result);
+
+  } catch (error) {
+
+    loading.style.display = "none";
+
+    result.innerHTML =
+      "Error generating quiz.";
+
+    console.error(error);
+  }
 }
 
+
+// =========================
+// GENERATE FLASHCARDS
+// =========================
 async function generateFlashcards() {
 
   const prompt =
@@ -169,30 +274,45 @@ async function generateFlashcards() {
 
   result.innerHTML = "";
 
-  const response = await fetch(
-    "http://127.0.0.1:5000/generate-flashcards",
-    {
-      method: "POST",
+  try {
 
-      headers: {
-        "Content-Type": "application/json"
-      },
+    const response = await fetch(
+      `${API_URL}/generate-flashcards`,
+      {
+        method: "POST",
 
-      body: JSON.stringify({
-        prompt: prompt
-      })
-    }
-  );
+        headers: {
+          "Content-Type": "application/json"
+        },
 
-  const data = await response.json();
+        body: JSON.stringify({
+          prompt: prompt
+        })
+      }
+    );
 
-  loading.style.display = "none";
+    const data = await response.json();
 
-  result.innerHTML =
-    marked.parse(data.result);
+    loading.style.display = "none";
+
+    result.innerHTML =
+      marked.parse(data.result);
+
+  } catch (error) {
+
+    loading.style.display = "none";
+
+    result.innerHTML =
+      "Error generating flashcards.";
+
+    console.error(error);
+  }
 }
 
+
+// =========================
 // QUIZ PDF FILE NAME
+// =========================
 document
   .getElementById("quizPdfFile")
   .addEventListener("change", function () {
@@ -207,7 +327,9 @@ document
 });
 
 
+// =========================
 // FLASHCARD PDF FILE NAME
+// =========================
 document
   .getElementById("flashcardPdfFile")
   .addEventListener("change", function () {
@@ -221,6 +343,10 @@ document
       .innerText = fileName;
 });
 
+
+// =========================
+// UPLOAD QUIZ PDF
+// =========================
 async function uploadQuizPDF() {
 
   const fileInput =
@@ -230,7 +356,9 @@ async function uploadQuizPDF() {
     fileInput.files[0];
 
   if (!file) {
+
     alert("Please upload a PDF first!");
+
     return;
   }
 
@@ -248,22 +376,38 @@ async function uploadQuizPDF() {
 
   result.innerHTML = "";
 
-  const response = await fetch(
-    "http://127.0.0.1:5000/upload-pdf",
-    {
-      method: "POST",
-      body: formData
-    }
-  );
+  try {
 
-  const data = await response.json();
+    const response = await fetch(
+      `${API_URL}/upload-pdf`,
+      {
+        method: "POST",
+        body: formData
+      }
+    );
 
-  loading.style.display = "none";
+    const data = await response.json();
 
-  result.innerHTML =
-    marked.parse(data.result);
+    loading.style.display = "none";
+
+    result.innerHTML =
+      marked.parse(data.result);
+
+  } catch (error) {
+
+    loading.style.display = "none";
+
+    result.innerHTML =
+      "Error uploading PDF.";
+
+    console.error(error);
+  }
 }
 
+
+// =========================
+// UPLOAD FLASHCARD PDF
+// =========================
 async function uploadFlashcardPDF() {
 
   const fileInput =
@@ -273,7 +417,9 @@ async function uploadFlashcardPDF() {
     fileInput.files[0];
 
   if (!file) {
+
     alert("Please upload a PDF first!");
+
     return;
   }
 
@@ -291,57 +437,46 @@ async function uploadFlashcardPDF() {
 
   result.innerHTML = "";
 
-  const response = await fetch(
-    "http://127.0.0.1:5000/upload-pdf",
-    {
-      method: "POST",
-      body: formData
-    }
-  );
+  try {
 
-  const data = await response.json();
+    const response = await fetch(
+      `${API_URL}/upload-pdf`,
+      {
+        method: "POST",
+        body: formData
+      }
+    );
 
-  loading.style.display = "none";
+    const data = await response.json();
 
-  result.innerHTML =
-    marked.parse(data.result);
-}
+    loading.style.display = "none";
 
-function downloadTXT() {
+    result.innerHTML =
+      marked.parse(data.result);
 
-  const result =
-    document.getElementById("result").innerText;
+  } catch (error) {
 
-  if (!result) {
+    loading.style.display = "none";
 
-    alert("No result to download!");
+    result.innerHTML =
+      "Error uploading PDF.";
 
-    return;
+    console.error(error);
   }
-
-  const blob = new Blob(
-    [result],
-    { type: "text/plain" }
-  );
-
-  const link =
-    document.createElement("a");
-
-  link.href =
-    URL.createObjectURL(blob);
-
-  link.download =
-    "CampusMind_Result.txt";
-
-  link.click();
 }
 
+
+// =========================
 // ENTER TO GENERATE SUMMARY
+// =========================
 document
   .getElementById("prompt")
   .addEventListener("keydown", function(event) {
 
-    if (event.key === "Enter" && !event.shiftKey) {
+    if (
+      event.key === "Enter" &&
+      !event.shiftKey
+    ) {
 
       event.preventDefault();
 
@@ -350,12 +485,17 @@ document
 });
 
 
+// =========================
 // ENTER TO GENERATE QUIZ
+// =========================
 document
   .getElementById("quizPrompt")
   .addEventListener("keydown", function(event) {
 
-    if (event.key === "Enter" && !event.shiftKey) {
+    if (
+      event.key === "Enter" &&
+      !event.shiftKey
+    ) {
 
       event.preventDefault();
 
@@ -364,12 +504,17 @@ document
 });
 
 
+// =========================
 // ENTER TO GENERATE FLASHCARDS
+// =========================
 document
   .getElementById("flashcardPrompt")
   .addEventListener("keydown", function(event) {
 
-    if (event.key === "Enter" && !event.shiftKey) {
+    if (
+      event.key === "Enter" &&
+      !event.shiftKey
+    ) {
 
       event.preventDefault();
 

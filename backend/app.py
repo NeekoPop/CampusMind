@@ -26,7 +26,6 @@ def home():
 def generate():
 
     data = request.json
-
     prompt = data["prompt"]
 
     response = client.chat.completions.create(
@@ -193,6 +192,7 @@ def generate_quiz():
         response.choices[0].message.content
     })
 
+
 # =========================
 # GENERATE FLASHCARDS
 # =========================
@@ -262,5 +262,13 @@ def generate_flashcards():
     })
 
 
+# =========================
+# RENDER DEPLOY CONFIG
+# =========================
 if __name__ == "__main__":
-    app.run(debug=True)
+    port = int(os.environ.get("PORT", 10000))
+
+    app.run(
+        host="0.0.0.0",
+        port=port
+    )
