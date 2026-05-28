@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>CampusMind</title>
+
+  <link
+    rel="stylesheet"
+    href="style.css"
+  />
+
+  <link
+  rel="preconnect"
+  href="https://fonts.googleapis.com"
+/>
+
+<link
+  rel="preconnect"
+  href="https://fonts.gstatic.com"
+  crossorigin
+/>
+
+<link
+  href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+  rel="stylesheet"
+/>
+
+</head>
+
+<body>
+
+  <div class="app">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+      <h2>CampusMind</h2>
+
+      <ul>
+
+        <li onclick="showSection('dashboard')">
+          Dashboard
+        </li>
+
+        <li onclick="showSection('summarizer')">
+          Summarizer
+        </li>
+
+        <li onclick="showSection('quiz')">
+          Quiz Generator
+        </li>
+
+        <li onclick="showSection('flashcard')">
+          Flashcards
+        </li>
+
+        <li onclick="showSection('about')">
+          About
+        </li>
+
+      </ul>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+      <!-- DASHBOARD -->
+      <div
+        id="dashboard"
+        class="section"
+      >
+
+        <h1>Welcome to CampusMind</h1>
+
+        <p class="subtitle">
+
+          CampusMind adalah platform pembelajaran
+          berbasis AI yang membantu mahasiswa
+          memahami materi lebih cepat melalui
+          fitur rangkuman otomatis, pembuatan
+          quiz, dan flashcard pintar.
+
+        </p>
+
+        <div class="cards">
+
+          <div class="card"
+          onclick="showSection('summarizer')">
+
+            <h3>AI Summarizer</h3>
+
+            <p>
+              Summarize study materials instantly.
+            </p>
+
+          </div>
+
+          <div class="card"
+          onclick="showSection('quiz')">
+
+            <h3>Quiz Generator</h3>
+
+            <p>
+              Generate quiz questions automatically.
+            </p>
+
+          </div>
+
+          <div class="card"
+          onclick="showSection('flashcard')">
+
+            <h3>Flashcards</h3>
+
+            <p>
+              Create AI-powered flashcards.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- SUMMARIZER -->
+      <div
+        id="summarizer"
+        class="section hidden"
+      >
+
+        <h1>AI Summarizer</h1>
+
+        <!-- PDF UPLOAD -->
+        <label
+          for="pdfFile"
+          class="upload-label"
+        >
+          Choose PDF
+        </label>
+
+        <input
+          type="file"
+          id="pdfFile"
+          accept=".pdf"
+        />
+
+        <span id="fileName">
+          No file selected
+        </span>
+
+        <br><br>
+
+        <button onclick="uploadPDF()">
+          Upload & Summarize PDF
+        </button>
+
+        <!-- TEXTAREA -->
+        <textarea
+          id="prompt"
+          placeholder="Paste your material here..."
+        ></textarea>
+
+        <!-- BUTTONS -->
+        <div class="button-group">
+
+          <button onclick="sendPrompt()">
+            Generate Summary
+          </button>
+
+          <button
+            id="copyBtn"
+            onclick="copyResult()"
+          >
+            Copy Result
+          </button>
+
+          <button onclick="downloadTXT()">
+            Download TXT
+          </button>
+
+        </div>
+
+        <!-- LOADING -->
+        <div id="loading">
+          Thinking...
+        </div>
+
+        <!-- RESULT -->
+        <div id="result"></div>
+
+      </div>
+
+      <!-- QUIZ -->
+      <div
+        id="quiz"
+        class="section hidden"
+      >
+
+        <h1>Quiz Generator</h1>
+
+        <!-- PDF UPLOAD -->
+        <label
+          for="quizPdfFile"
+          class="upload-label"
+        >
+          Choose PDF
+        </label>
+
+        <input
+          type="file"
+          id="quizPdfFile"
+          accept=".pdf"
+        />
+
+        <span id="quizFileName">
+          No file selected
+        </span>
+
+        <br><br>
+
+        <button onclick="uploadQuizPDF()">
+          Upload PDF for Quiz
+        </button>
+
+        <!-- TEXTAREA -->
+        <textarea
+          id="quizPrompt"
+          placeholder="Paste study material here..."
+        ></textarea>
+
+        <!-- BUTTON -->
+        <button onclick="generateQuiz()">
+          Generate Quiz
+        </button>
+
+        <!-- LOADING -->
+        <div id="quizLoading">
+          Generating quiz...
+        </div>
+
+        <!-- RESULT -->
+        <div id="quizResult"></div>
+
+      </div>
+
+      <!-- FLASHCARD -->
+      <div
+        id="flashcard"
+        class="section hidden"
+      >
+
+        <h1>Flashcard Generator</h1>
+
+        <!-- PDF UPLOAD -->
+        <label
+          for="flashcardPdfFile"
+          class="upload-label"
+        >
+          Choose PDF
+        </label>
+
+        <input
+          type="file"
+          id="flashcardPdfFile"
+          accept=".pdf"
+        />
+
+        <span id="flashcardFileName">
+          No file selected
+        </span>
+
+        <br><br>
+
+        <button onclick="uploadFlashcardPDF()">
+          Upload PDF for Flashcards
+        </button>
+
+        <!-- TEXTAREA -->
+        <textarea
+          id="flashcardPrompt"
+          placeholder="Paste study material here..."
+        ></textarea>
+
+        <!-- BUTTON -->
+        <button onclick="generateFlashcards()">
+          Generate Flashcards
+        </button>
+
+        <!-- LOADING -->
+        <div id="flashcardLoading">
+          Generating flashcards...
+        </div>
+
+        <!-- RESULT -->
+        <div id="flashcardResult"></div>
+
+      </div>
+
+      <!-- ABOUT -->
+      <div
+        id="about"
+        class="section hidden"
+      >
+
+        <h1>Tentang CampusMind</h1>
+
+        <p>
+
+          CampusMind adalah aplikasi web
+          berbasis Artificial Intelligence
+          yang dirancang untuk membantu
+          mahasiswa dalam proses belajar
+          menjadi lebih efektif dan efisien.
+
+        </p>
+
+        <br />
+
+        <p>
+
+          Dengan memanfaatkan teknologi
+          AI dari Groq API, CampusMind
+          mampu membantu pengguna untuk
+          merangkum materi, membuat quiz
+          otomatis, serta membantu memahami
+          konsep pembelajaran dengan
+          lebih mudah.
+
+        </p>
+
+        <br />
+
+        <p>
+          Website ini dikembangkan oleh:
+        </p>
+
+        <br />
+
+        <div class="profile-card">
+
+          <h2>
+            M Rizki Agil Prakoso
+          </h2>
+
+          <p>
+            Fullstack Developer &
+            Creator of CampusMind
+          </p>
+
+        </div>
+
+        <br />
+
+        <p>
+
+          Tech Stack:
+          HTML, CSS, JavaScript,
+          Python Flask, Groq API,
+          Vercel, dan Render.
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- MARKDOWN -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <!-- JS -->
+  <script src="app.js"></script>
+
+</body>
+
+</html>
